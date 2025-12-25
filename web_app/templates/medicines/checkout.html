@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">{% csrf_token %}
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">First name</label>
+      <input name="first_name" class="form-control" value="{{ user.first_name }}" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Last name</label>
+      <input name="last_name" class="form-control" value="{{ user.last_name }}" />
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input name="email" type="email" class="form-control" value="{{ user.email }}" />
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">State</label>
+      <input name="state" class="form-control" value="{% if selected_address %}{{ selected_address.state }}{% endif %}" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Country</label>
+      <input name="country" class="form-control" value="{% if selected_address %}{{ selected_address.country }}{% endif %}" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Zipcode</label>
+      <input name="zipcode" class="form-control" value="{% if selected_address %}{{ selected_address.zipcode }}{% endif %}" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Address</label>
+      <textarea name="address" class="form-control">{% if selected_address %}{{ selected_address.address }}{% endif %}</textarea>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input name="phone" class="form-control" value="{% if selected_address %}{{ selected_address.phone }}{% endif %}" />
+  </div>
+  {% if selected_address %}
+    <input type="hidden" name="address_id" value="{{ selected_address.id }}" />
+  {% endif %}
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'users:addresses' %}">Add New Address</a>
+    <button class="btn btn-success">Place Order (COD)</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <h2 style="margin: 0;">Medicines</h2>
+  {% if user.is_authenticated %}
+    {% if user.role == 'admin' or user.role == 'staff' or user.is_superuser %}
+      <div>
+        <a class="btn btn-sm btn-success" href="{% url 'medicines:manage_list' %}"><i class="bi bi-pencil-square"></i> Manage Medicines</a>
+        <a class="btn btn-sm btn-primary" href="{% url 'medicines:create' %}"><i class="bi bi-plus-circle"></i> Add Medicine</a>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+<div class="row">
+  {% for med in medicines %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      {% if med.image %}<img src="{{ med.image.url }}" class="card-img-top" />{% else %}<img src="/static/img/medicine-default.svg" class="card-img-top" style="background-color: #E0F7FA; padding: 20px;" />{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ med.name }}</h5>
+        <p class="card-text">{{ med.description|truncatewords:20 }}</p>
+        <p class="mb-1">Price: {{ med.price }}</p>
+        <p class="mb-1">Stock: {{ med.stock }}</p>
+        {% if med.expiry_date %}
+          <p class="mb-1 text-muted small">Expiry: {{ med.expiry_date|date:"M d, Y" }}</p>
+        {% endif %}
+        <a href="{% url 'medicines:detail' med.pk %}" class="btn btn-sm btn-primary">Details</a>
+        {% if user.is_authenticated %}
+          {% if user.role == 'staff' or user.role == 'admin' or user.is_superuser %}
+            <a class="btn btn-sm btn-outline-primary ms-1" href="{% url 'medicines:update' med.pk %}">Edit</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}<p>No medicines found.</p>{% endfor %}
+</div>
+{% endblock %}

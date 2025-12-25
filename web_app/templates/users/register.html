@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2><i class="bi bi-person-plus"></i> Create Your Account</h2>
+      <p>Join MediStore to manage your medicine orders</p>
+    </div>
+    
+    <form method="post" class="modern-form">{% csrf_token %}
+      <div class="form-group">
+        <label for="{{ form.username.id_for_label }}" class="form-label">
+          <i class="bi bi-person"></i> Username
+        </label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="error-feedback">
+            {% for error in form.username.errors %}{{ error }}{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}" class="form-label">
+          <i class="bi bi-envelope"></i> Email
+        </label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="error-feedback">
+            {% for error in form.email.errors %}{{ error }}{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.password1.id_for_label }}" class="form-label">
+          <i class="bi bi-lock"></i> Password
+        </label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <div class="error-feedback">
+            {% for error in form.password1.errors %}{{ error }}{% endfor %}
+          </div>
+        {% endif %}
+        <small class="form-hint">At least 8 characters, a mix of letters and numbers</small>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.password2.id_for_label }}" class="form-label">
+          <i class="bi bi-lock-check"></i> Confirm Password
+        </label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <div class="error-feedback">
+            {% for error in form.password2.errors %}{{ error }}{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {# Address and phone removed from registration per request #}
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">
+          <i class="bi bi-check-circle"></i> Create Account
+        </button>
+        <a class="btn btn-outline-secondary" href="{% url 'users:login' %}">
+          <i class="bi bi-arrow-left"></i> Back to Login
+        </a>
+      </div>
+
+      <p class="text-center mt-3">
+        Already have an account? 
+        <a href="{% url 'users:login' %}" class="link-primary">Sign in here</a>
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}

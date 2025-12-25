@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Orders</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>User</th><th>Status</th><th>Created</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td><a href="{% url 'orders:detail' o.pk %}">{{ o.pk }}</a></td>
+      <td>{{ o.user.username }}</td>
+      <td>{{ o.status }}</td>
+      <td>{{ o.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

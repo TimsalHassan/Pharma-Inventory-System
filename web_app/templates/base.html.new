@@ -1,0 +1,140 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicine Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'css/site.css' %}" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="d-flex">
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-logo">
+            <i class="bi bi-capsule"></i>
+          </div>
+          <div>
+            <h6 class="brand-name">MediStore</h6>
+            <p class="brand-subtitle">Pharmacy Management</p>
+          </div>
+        </div>
+        
+        <ul class="nav flex-column sidebar-nav">
+          <li class="nav-item">
+            <a class="nav-link {% if '/dashboard' in request.path %}active{% endif %}" href="/dashboard/">
+              <i class="bi bi-speedometer2"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/' or '/medicine' in request.path %}active{% endif %}" href="/">
+              <i class="bi bi-prescription2"></i>
+              <span>Medicines</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="collapse" href="#categoriesCollapse" role="button" aria-expanded="false">
+              <i class="bi bi-tags"></i>
+              <span>Categories</span>
+              <i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <div class="collapse" id="categoriesCollapse">
+              <ul class="nav flex-column sidebar-sub-nav">
+                {% for cat in categories %}
+                  <li class="nav-item">
+                    <a class="nav-link" href="/?category={{ cat.id }}">
+                      <i class="bi bi-folder"></i>
+                      <span>{{ cat.name }}</span>
+                      <span class="badge bg-cyan ms-auto">{{ cat.medicine_set.count }}</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/orders' in request.path %}active{% endif %}" href="/orders/">
+              <i class="bi bi-bag-check"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/users' in request.path %}active{% endif %}" href="/users/">
+              <i class="bi bi-people"></i>
+              <span>Users</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/reports' in request.path %}active{% endif %}" href="/reports/">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Reports</span>
+            </a>
+          </li>
+          {% if not user.is_authenticated or user.role == 'customer' %}
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="{% url 'medicines:cart' %}">
+              <i class="bi bi-cart"></i>
+              <span>Cart</span>
+              {% if cart_count and cart_count > 0 %}
+                <span class="badge bg-danger position-absolute">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+        
+        <div class="sidebar-footer">
+          {% if user.is_authenticated %}
+            <div class="user-card">
+              <div class="user-avatar">
+                {% if user.avatar %}
+                  <img src="{{ user.avatar.url }}" alt="avatar">
+                {% else %}
+                  <img src="{% static 'img/avatar.svg' %}" alt="avatar">
+                {% endif %}
+              </div>
+              <div class="user-info">
+                <div class="user-name">{{ user.username }}</div>
+                <div class="user-email">{{ user.email }}</div>
+              </div>
+            </div>
+            <a href="{% url 'users:logout' %}" class="btn btn-logout">
+              <i class="bi bi-box-arrow-left"></i>
+              <span>Logout</span>
+            </a>
+          {% else %}
+            <a href="{% url 'users:login' %}" class="btn btn-primary w-100 mb-2">
+              <i class="bi bi-box-arrow-in-right"></i>
+              Login
+            </a>
+            <a href="{% url 'users:register' %}" class="btn btn-outline-primary w-100">
+              <i class="bi bi-person-plus"></i>
+              Register
+            </a>
+          {% endif %}
+        </div>
+      </nav>
+      
+      <main class="main-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% if messages %}
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      {% for message in messages %}
+        Swal.fire({toast:true, position:'top-end', icon:'info', title: "{{ message|escapejs }}", showConfirmButton:false, timer:3000});
+      {% endfor %}
+    });
+    </script>
+    {% endif %}
+  </body>
+</html>

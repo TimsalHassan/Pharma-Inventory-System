@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00BCD4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0097A7;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="url(#userGrad)" opacity="0.1"/>
+  <!-- Head -->
+  <circle cx="32" cy="20" r="10" fill="#00BCD4"/>
+  <!-- Body -->
+  <path d="M 20 32 Q 20 28 32 28 Q 44 28 44 32 L 44 48 Q 44 50 42 50 L 22 50 Q 20 50 20 48 Z" fill="#00BCD4"/>
+</svg>

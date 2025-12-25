@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="medicineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00BCD4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0097A7;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect x="12" y="8" width="40" height="48" rx="4" fill="#E0F7FA" stroke="url(#medicineGrad)" stroke-width="2"/>
+  <!-- Capsule top (red) -->
+  <ellipse cx="32" cy="16" rx="8" ry="6" fill="#E74C3C"/>
+  <!-- Capsule bottom (white) -->
+  <ellipse cx="32" cy="20" rx="8" ry="6" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Divider line -->
+  <line x1="24" y1="18" x2="40" y2="18" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Text "Rx" -->
+  <text x="32" y="42" font-size="16" font-weight="bold" fill="#00BCD4" text-anchor="middle">Rx</text>
+</svg>

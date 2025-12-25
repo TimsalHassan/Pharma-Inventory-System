@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Users</h2>
+<table class="table">
+  <thead><tr><th>Avatar</th><th>Username</th><th>Email</th><th>Role</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{% if u.avatar %}<img src="{{ u.avatar.url }}" width="40" class="rounded-circle"/>{% else %}<img src="/static/img/user-default.svg" width="40" class="rounded-circle"/>{% endif %}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}
+        {% if request.user.is_superuser or request.user.role == 'admin' %}
+          <a href="{% url 'users:role_edit' u.id %}" class="btn btn-sm btn-outline-info ms-2">Edit Role</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

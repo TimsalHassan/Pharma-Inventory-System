@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Medicines</h2>
+<div style="margin-bottom: 1.5rem;">
+  <a class="btn btn-success" href="{% url 'medicines:create' %}"><i class="bi bi-plus-circle"></i> Add Medicine</a>
+  <a class="btn btn-info" href="{% url 'medicines:category_create' %}"><i class="bi bi-folder-plus"></i> Add Category</a>
+</div>
+<table class="table">
+  <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  <tbody>
+    {% for m in medicines %}
+    <tr>
+      <td>{% if m.image %}<img src="{{ m.image.url }}" width="60">{% endif %}</td>
+      <td>{{ m.name }}</td>
+      <td>{{ m.category }}</td>
+      <td>{{ m.price }}</td>
+      <td>{{ m.stock }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{% url 'medicines:update' m.pk %}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'medicines:delete' m.pk %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

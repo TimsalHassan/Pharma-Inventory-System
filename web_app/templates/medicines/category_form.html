@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2><i class="bi bi-folder-plus"></i> Add Category</h2>
+      <p>Create a new medicine category</p>
+    </div>
+    
+    <form method="post" class="modern-form">{% csrf_token %}
+      <div class="form-group">
+        <label for="{{ form.name.id_for_label }}" class="form-label">
+          <i class="bi bi-tag"></i> Category Name
+        </label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="error-feedback">
+            {% for error in form.name.errors %}{{ error }}{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">
+          <i class="bi bi-plus-circle"></i> Create Category
+        </button>
+        <a class="btn btn-outline-secondary" href="/">
+          <i class="bi bi-arrow-left"></i> Back
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

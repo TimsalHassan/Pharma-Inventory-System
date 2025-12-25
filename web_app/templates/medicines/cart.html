@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+<table class="table">
+  <thead><tr><th>Medicine</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.medicine.name }}</td>
+      <td style="width:160px;">
+        <form method="post" action="{% url 'medicines:cart_update' it.medicine.pk %}" class="d-flex gap-2 align-items-center">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="{{ it.qty }}" min="0" max="{{ it.medicine.stock }}" class="form-control form-control-sm w-50" />
+          <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+        </form>
+      </td>
+      <td>{{ it.subtotal }}</td>
+      <td>
+        <form method="post" action="{% url 'medicines:cart_remove' it.medicine.pk %}" class="remove-form">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-danger remove-btn" type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Total: {{ total }}</p>
+<div class="d-flex gap-2">
+  <a class="btn btn-secondary" href="{% url 'medicines:list' %}">Continue shopping</a>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'users:addresses' %}">Checkout</a>
+  {% else %}
+    <a class="btn btn-primary" href="{% url 'medicines:checkout' %}">Checkout</a>
+  {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const forms = document.querySelectorAll('.remove-form');
+  forms.forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      Swal.fire({
+        title: 'Remove this item?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Remove',
+      }).then((res)=>{
+        if(res.isConfirmed){
+          f.submit();
+        }
+      })
+    })
+  })
+});
+</script>
+{% endblock %}

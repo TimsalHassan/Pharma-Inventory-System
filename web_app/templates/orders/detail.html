@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order {{ order.pk }}</h2>
+<p>Status: {{ order.status }}
+{% if request.user.is_superuser or request.user.role == 'admin' or request.user.role == 'staff' %}
+  <form method="post" class="d-inline ms-2">{% csrf_token %}
+    <select name="status" class="form-select d-inline w-auto">
+      {% for val, label in order.STATUS_CHOICES %}
+        <option value="{{ val }}" {% if order.status == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-sm btn-primary ms-1" type="submit">Update</button>
+  </form>
+{% endif %}
+</p>
+<ul>
+  {% for it in order.items.all %}
+    <li>{{ it.medicine.name }} x{{ it.quantity }} = {{ it.subtotal }}</li>
+  {% endfor %}
+</ul>
+<p>Total: {{ order.total }}</p>
+{% endblock %}

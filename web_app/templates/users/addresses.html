@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Addresses</h2>
+<div class="mb-3">
+  <a class="btn btn-primary" href="{% url 'users:address_add' %}">Add New Address</a>
+  <a class="btn btn-secondary" href="{% url 'medicines:cart' %}">Back to Cart</a>
+</div>
+<div class="list-group">
+  {% for a in addresses %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between">
+        <div>
+          <strong>{{ a.label|default:'Address' }}</strong>
+          <div>{{ a.first_name }} {{ a.last_name }} &middot; {{ a.phone }}</div>
+          <div class="small text-muted">{{ a.address }} - {{ a.zipcode }}, {{ a.state }}, {{ a.country }}</div>
+        </div>
+        <div class="text-end">
+          <a class="btn btn-sm btn-outline-primary me-2" href="{% url 'medicines:checkout' %}?address_id={{ a.id }}">Use this address</a>
+          <form method="post" action="{% url 'users:address_delete' a.id %}" class="delete-address-form d-inline" data-address-label="{{ a.label|default:'Address' }}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.delete-address-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const label = form.dataset.addressLabel || 'this address';
+      Swal.fire({
+        title: 'Delete address?',
+        text: `Are you sure you want to delete "${label}"?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#d33'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          form.submit();
+        }
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

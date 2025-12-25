@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<!-- Removed quick cart/checkout buttons per request -->
+<div class="row g-3">
+  <div class="col-6 col-md-3"><div class="card p-3" style="border-left: 4px solid #00BCD4; background-color: #E0F7FA;"><span style="color: #00695C;">Total Sales:</span> <strong style="color: #00BCD4;">{{ total_sales }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3" style="border-left: 4px solid #00BCD4; background-color: #E0F7FA;"><span style="color: #00695C;">Total Orders:</span> <strong style="color: #00BCD4;">{{ total_orders }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3" style="border-left: 4px solid #00BCD4; background-color: #E0F7FA;"><span style="color: #00695C;">Total Medicines:</span> <strong style="color: #00BCD4;">{{ total_medicines }}</strong></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3" style="border-left: 4px solid #00BCD4; background-color: #E0F7FA;"><span style="color: #00695C;">Low Stock:</span> <strong style="color: #00BCD4;">{{ low_stock }}</strong></div></div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-8">
+    <div class="card p-3" style="border-top: 4px solid #00BCD4;">
+      <h5 style="color: #00695C;">Orders (last 30 days)</h5>
+      <canvas id="ordersChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3" style="border-top: 4px solid #00BCD4;">
+      <h6 style="color: #00695C;">Stock by Category</h6>
+      <canvas id="catChart"></canvas>
+    </div>
+    <div class="card p-3" style="border-left: 4px solid #00BCD4; background-color: #E0F7FA;">
+      <h6 style="color: #00695C;">Alerts</h6>
+      <p style="color: #00695C;">Expired (date before today): <strong style="color: #D32F2F;">{{ expired_count }}</strong></p>
+      <p style="color: #00695C;">Expiring soon (&lt; 30 days): <strong style="color: #F57C00;">{{ expiring_soon_count }}</strong></p>
+      <p style="color: #00695C;">Low Stock (&le; 10 units): <strong style="color: #00BCD4;">{{ low_stock }}</strong></p>
+    </div>
+  </div>
+</div>
+
+<h4 class="mt-4">Recent Orders</h4>
+<div class="table-responsive">
+  <table class="table">
+    <thead><tr><th>ID</th><th>User</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for o in recent_orders %}
+      <tr>
+        <td><a href="{% url 'orders:detail' o.pk %}">{{ o.pk }}</a></td>
+        <td>{{ o.user.username }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at|date:'Y-m-d H:i' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+const ordersLabels = JSON.parse('{{ orders_labels_json|escapejs }}');
+const ordersValues = JSON.parse('{{ orders_values_json|escapejs }}');
+const catNames = JSON.parse('{{ category_names_json|escapejs }}');
+const catStocks = JSON.parse('{{ category_stocks_json|escapejs }}');
+
+const ordersCtx = document.getElementById('ordersChart').getContext('2d');
+new Chart(ordersCtx, {
+  type: 'bar',
+  data: {
+    labels: ordersLabels,
+    datasets: [{
+      label: 'Orders',
+      data: ordersValues,
+      backgroundColor: 'rgba(54,162,235,0.7)',
+      borderColor: 'rgba(54,162,235,1)',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { beginAtZero: true }
+    },
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+
+const catCtx = document.getElementById('catChart').getContext('2d');
+new Chart(catCtx, {
+  type: 'pie',
+  data: {
+    labels: catNames,
+    datasets: [{ data: catStocks, backgroundColor: ['#36a2eb','#ff6384','#ffcd56','#4bc0c0'] }]
+  },
+  options: {responsive:true}
+});
+</script>
+
+{% endblock %}
